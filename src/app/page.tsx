@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Sparkles, Zap, Lock, Terminal } from "lucide-react";
+import { ArrowRight, Sparkles, Zap, Terminal } from "lucide-react";
+import { WaitlistForm } from "@/components/WaitlistForm";
 
 export default function Home() {
   return (
@@ -43,22 +44,22 @@ export default function Home() {
           </p>
           
           <div className="flex items-center gap-4 pt-4">
-            <a href="#waitlist" className="group relative px-6 py-3.5 bg-[#e8b86d] text-[#0c0c0f] font-bold rounded-lg overflow-hidden transition-transform hover:scale-[0.98]">
-              <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-300"></div>
+            <a href="#waitlist" className="group relative px-6 py-4 bg-[#e8b86d] text-[#0c0c0f] font-bold rounded-xl overflow-hidden transition-transform trans-spring hover:scale-[0.98] doppelrand">
+              <div className="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform trans-spring duration-500"></div>
               <span className="relative flex items-center gap-2">
                 Get Lifetime Access <ArrowRight className="w-4 h-4" />
               </span>
             </a>
-            <Link href="/blog" className="px-6 py-3.5 bg-white/[0.04] border border-white/[0.08] hover:bg-white/[0.08] font-medium rounded-lg transition-colors">
+            <Link href="/blog" className="px-6 py-4 bg-white/[0.04] doppelrand hover:bg-white/[0.08] font-medium rounded-xl transition-colors trans-spring">
               Read the Log
             </Link>
           </div>
         </div>
 
         {/* Hero Visual Mockup */}
-        <div className="relative isolate">
-          <div className="absolute -inset-x-20 -inset-y-20 bg-gradient-to-r from-[#e8b86d]/20 to-transparent blur-[120px] -z-10 rounded-full opacity-50"></div>
-          <div className="relative rounded-2xl bg-[#141418] border border-white/[0.08] overflow-hidden shadow-2xl">
+        <div className="relative isolate group">
+          <div className="absolute -inset-x-20 -inset-y-20 bg-gradient-to-r from-[#e8b86d]/20 to-transparent blur-[120px] -z-10 rounded-full opacity-50 group-hover:opacity-80 transition-opacity duration-1000"></div>
+          <div className="relative rounded-2xl bg-[#141418] doppelrand overflow-hidden shadow-2xl transition-transform trans-spring hover:-translate-y-2">
             <div className="h-10 border-b border-white/[0.06] flex items-center px-4 gap-2 bg-[#1c1c22]">
               <div className="flex gap-1.5">
                 <div className="w-3 h-3 rounded-full bg-red-500/80"></div>
@@ -92,41 +93,9 @@ export default function Home() {
             얼리 액세스에 등록하고 $149 라이프타임 딜을 확보하세요.
           </p>
 
-          <form 
-            className="flex flex-col gap-4"
-            onSubmit={(e) => {
-              e.preventDefault();
-              const input = e.currentTarget.elements.namedItem('email') as HTMLInputElement;
-              const btn = e.currentTarget.querySelector('button');
-              if(btn) {
-                btn.innerHTML = 'Secured.';
-                btn.classList.add('bg-green-500', 'text-white');
-              }
-              fetch('http://localhost:8765/api/waitlist', {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({ email: input.value })
-              }).catch(console.error);
-            }}
-          >
-            <div className="relative">
-              <input 
-                type="email" 
-                name="email"
-                required
-                placeholder="founder@vanguard.com" 
-                className="w-full bg-[#1c1c22] border border-white/[0.08] text-white px-5 py-4 rounded-xl focus:outline-none focus:border-[#e8b86d]/50 focus:ring-1 focus:ring-[#e8b86d]/50 transition-all font-mono text-sm"
-              />
-            </div>
-            <button 
-              type="submit" 
-              className="w-full bg-white text-[#0c0c0f] font-bold py-4 rounded-xl hover:bg-zinc-200 transition-colors flex justify-center items-center gap-2"
-            >
-              <Lock className="w-4 h-4" /> Secure Lifetime Access ($149)
-            </button>
-          </form>
-          <div className="mt-8 text-xs text-zinc-500 text-center">
-            * 100% 로컬 프라이버시 보장. 데이터는 당신의 데스크탑을 벗어나지 않습니다.
+          <WaitlistForm />
+          <div className="mt-8 text-xs text-zinc-500 text-center uppercase tracking-widest font-mono">
+            * 100% Local Privacy Guaranteed
           </div>
         </div>
       </section>
